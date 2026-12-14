@@ -2,7 +2,7 @@
 
 **Last Updated:** December 14, 2026
 
-SnipCLI (`snip`) is an offline, local-only command-line code snippet manager written in C++17 with zero external runtime dependencies. SnipCLI does not collect, transmit, or share any personal information or telemetry.
+SnipCLI (`snip`) is an offline, local-only command-line code snippet manager written in C++17 with zero external runtime dependencies. SnipCLI does not collect, transmit, or share any personal information or telemetry. This policy applies to SnipCLI v1.0.0 and later.
 
 ---
 
@@ -10,9 +10,9 @@ SnipCLI (`snip`) is an offline, local-only command-line code snippet manager wri
 
 SnipCLI persists **only** the code snippets and metadata that you explicitly add using `snip add` (either inline via `--code` / `-c` or imported from a local file you specify via `--file` / `-f`). Each record in the local JSON database contains solely the following fields:
 
-- `id` — Sequential numeric identifier assigned locally (`1..N`).
+- `id` — Numeric identifier assigned locally.
 - `title` — Snippet title provided by the user.
-- `language` — Programming language identifier provided by the user (for example, `cpp`, `python`).
+- `language` — Programming language identifier (for example, `cpp`, `python`).
 - `code` — Source code text provided by the user.
 - `tags` — Array of category tag strings provided by the user (`[]` when omitted).
 - `createdAt` — ISO 8601 creation timestamp generated from the local system clock.
@@ -65,7 +65,7 @@ SnipCLI reads only four environment variables in-process and never transmits the
 
 All read and export commands — `snip list`, `snip get`, `snip search`, and `snip stats` — emit output **exclusively to standard output (`stdout`)**, while error messages are written to **standard error (`stderr`)**:
 
-- **Markdown output (`--format markdown` or `--format md`):** Writes GitHub-Flavored Markdown tables, statistics, or fenced code blocks directly to `stdout`.
+- **Markdown output (`--format markdown`):** Writes GitHub-Flavored Markdown tables, statistics, or fenced code blocks directly to `stdout`.
 - **Raw code output (`snip get --code-only` or `-c`):** Writes the stored snippet `code` byte-for-byte directly to `stdout` without headers or metadata.
 
 SnipCLI does not create export files on disk automatically, does not read or modify the system clipboard directly, and does not send output anywhere else. Exported data only reaches another file or program (such as a clipboard utility or compiler) when you explicitly redirect or pipe `stdout` in your shell (for example, `snip get --title "Dijkstra" --code-only > solution.cpp`).

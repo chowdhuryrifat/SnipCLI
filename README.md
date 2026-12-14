@@ -358,6 +358,7 @@ Every pull request targeting `main` or `dev` triggers the automated CI/CD pipeli
 - [Changelog](CHANGELOG.md) — Semantic version history, fixes, and release notes.
 - [Contributing Guide](CONTRIBUTING.md) — Development setup, testing workflows, and PR protocols.
 - [Security Policy](SECURITY.md) — Vulnerability reporting instructions and response SLAs.
+- [Privacy Policy](PRIVACY.md) — Local storage paths, offline/zero-telemetry guarantee, export behavior, and data deletion.
 
 ---
 
